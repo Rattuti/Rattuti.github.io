@@ -409,7 +409,7 @@
           card.appendChild(cat);
         }
 
-        if (!app.url) {
+        if (!app.url && app.notionUrl) {
           var notionHint = document.createElement("span");
           notionHint.className = "notion-hint";
           notionHint.textContent = "Notionで確認";
