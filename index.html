@@ -510,7 +510,10 @@
       }
       return;
     }
-    if (e.key === "Enter" && selectedIndex >= 0 && !isEditableTarget(e.target)) {
+    // Tab移動でカード(リンク)自体にフォーカスがある場合は、ブラウザ標準のリンク
+    // 起動に任せる(矢印キーで選んだ別カードが代わりに開いてしまうのを防ぐ)。
+    var targetIsCardLink = e.target && e.target.tagName && e.target.tagName.toLowerCase() === "a";
+    if (e.key === "Enter" && selectedIndex >= 0 && !isEditableTarget(e.target) && !targetIsCardLink) {
       e.preventDefault();
       launch(selectedIndex);
     }
